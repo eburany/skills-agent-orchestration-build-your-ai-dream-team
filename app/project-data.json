@@ -1,0 +1,70 @@
+{
+  "projects": [
+    {
+      "id": "pulse-001",
+      "name": "Contributor Onboarding Revamp",
+      "owner": "Mona",
+      "status": "on-track",
+      "priority": "high",
+      "progress": 72,
+      "dueDate": "2027-01-15",
+      "recentActivity": "Merged the new first-issue guide on Dec 3.",
+      "summary": "Make it easier for first-time contributors to land their first pull request."
+    },
+    {
+      "id": "pulse-002",
+      "name": "Docs Search Upgrade",
+      "owner": "Priya Natarajan",
+      "status": "at-risk",
+      "priority": "high",
+      "progress": 41,
+      "dueDate": "2026-12-20",
+      "recentActivity": "Indexing job is timing out on the API reference; investigating batch sizes.",
+      "summary": "Help contributors find setup and API answers without asking in chat."
+    },
+    {
+      "id": "pulse-003",
+      "name": "Accessibility Audit and Remediation for the Public Contributor Portal",
+      "owner": "Diego Alvarez",
+      "status": "blocked",
+      "priority": "medium",
+      "progress": 28,
+      "dueDate": "2027-02-01",
+      "recentActivity": "Waiting on design sign-off for the new color tokens before fixing contrast issues.",
+      "summary": "Make every contributor-facing page usable with a keyboard and screen reader."
+    },
+    {
+      "id": "pulse-004",
+      "name": "CI Pipeline Speedup",
+      "owner": "Sam Okafor",
+      "status": "on-track",
+      "priority": "medium",
+      "progress": 55,
+      "dueDate": "2027-01-08",
+      "recentActivity": "Enabled dependency caching; median build time dropped from 14 to 9 minutes.",
+      "summary": "Give contributors faster feedback on their pull requests."
+    },
+    {
+      "id": "pulse-005",
+      "name": "Good First Issue Labeling",
+      "owner": "Lena Fischer",
+      "status": "completed",
+      "priority": "low",
+      "progress": 100,
+      "dueDate": "2026-11-30",
+      "recentActivity": "Labeled 48 starter issues and published the triage checklist.",
+      "summary": "Point newcomers to small, well-scoped tasks they can finish in a day."
+    },
+    {
+      "id": "pulse-006",
+      "name": "Community Call Recordings",
+      "owner": "Hiro Tanaka",
+      "status": "at-risk",
+      "priority": "low",
+      "progress": 15,
+      "dueDate": "2027-03-01",
+      "recentActivity": "Recording tool trial expired; comparing two replacement options.",
+      "summary": "Share monthly community calls so contributors in every time zone can catch up."
+    }
+  ]
+}

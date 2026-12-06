@@ -1,0 +1,753 @@
+/* ==========================================================================
+   Project Pulse — dashboard styles
+   Owner: Designer. Styles the shared markup contract in
+   docs/project-pulse-plan.md section 5. No external fonts or assets.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Design tokens
+   Contrast notes (approximate WCAG ratios, text on its background):
+   - --color-text  #1a2233 on #ffffff  ≈ 15.9:1
+   - --color-muted #4a5568 on #ffffff  ≈ 7.5:1 ; on #f4f6fb ≈ 7.0:1
+   - Status badges ≥ 7:1 (see section 6)
+   - Priority tags ≥ 7:1 (see section 7)
+   -------------------------------------------------------------------------- */
+:root {
+  /* Typography */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  --font-size-base: 1rem;
+  --line-height-base: 1.5;
+
+  /* Surfaces & text */
+  --color-bg: #f4f6fb;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f8fafc;
+  --color-border: #e2e8f0;
+  --color-text: #1a2233;
+  --color-muted: #4a5568;
+
+  /* Brand (header banner + progress) */
+  --color-brand-start: #312e81;
+  --color-brand-end: #4f46e5;
+  --color-on-brand: #ffffff;
+  --color-on-brand-muted: #e0e7ff;
+  --color-progress-track: #e2e8f0;
+  --color-progress-fill: #4f46e5;
+
+  /* Focus */
+  --color-focus: #2563eb;
+
+  /* Status badges (text / background) */
+  --status-on-track-fg: #14532d;
+  --status-on-track-bg: #dcfce7;
+  --status-at-risk-fg: #78350f;
+  --status-at-risk-bg: #fef3c7;
+  --status-blocked-fg: #7f1d1d;
+  --status-blocked-bg: #fee2e2;
+  --status-completed-fg: #1e3a8a;
+  --status-completed-bg: #dbeafe;
+  --status-unknown-fg: #374151;
+  --status-unknown-bg: #e5e7eb;
+
+  /* Priority (violet scale — deliberately distinct from status hues) */
+  --priority-high-accent: #6d28d9;
+  --priority-high-tag-fg: #ffffff;
+  --priority-high-tag-bg: #6d28d9;
+  --priority-medium-accent: #8b5cf6;
+  --priority-medium-tag-fg: #5b21b6;
+  --priority-medium-tag-bg: #ede9fe;
+  --priority-low-accent: #cbd5e1;
+  --priority-low-tag-fg: #475569;
+  --priority-low-tag-bg: #f1f5f9;
+
+  /* State messages */
+  --state-info-fg: #1e3a8a;
+  --state-info-bg: #eff6ff;
+  --state-info-border: #3b82f6;
+  --state-error-fg: #7f1d1d;
+  --state-error-bg: #fef2f2;
+  --state-error-border: #b91c1c;
+  --state-empty-fg: #374151;
+  --state-empty-bg: #ffffff;
+  --state-empty-border: #94a3b8;
+
+  /* Shape, depth, spacing */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.1);
+  --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.08),
+    0 2px 4px -2px rgba(15, 23, 42, 0.06);
+  --shadow-lg: 0 12px 24px -6px rgba(15, 23, 42, 0.16),
+    0 4px 8px -4px rgba(15, 23, 42, 0.08);
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+
+  --transition-fast: 150ms ease-out;
+
+  color-scheme: light;
+}
+
+/* --------------------------------------------------------------------------
+   2. Base
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Author display rules (e.g. .state-message) would otherwise override the
+   UA `hidden` behaviour the Coder relies on to hide unused states. */
+[hidden] {
+  display: none !important;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* --------------------------------------------------------------------------
+   3. Dashboard shell & header
+   -------------------------------------------------------------------------- */
+.dashboard {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-5) var(--space-7);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.dashboard__header {
+  position: relative;
+  overflow: hidden;
+  padding: var(--space-6) var(--space-6);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, var(--color-brand-start), var(--color-brand-end));
+  color: var(--color-on-brand);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Decorative "pulse" glow — pure CSS, no assets. */
+.dashboard__header::after {
+  content: "";
+  position: absolute;
+  right: -60px;
+  top: -60px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0) 70%);
+  pointer-events: none;
+}
+
+.dashboard__title {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: clamp(1.75rem, 1.2rem + 2.4vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+/* Live "pulse" dot before the title. */
+.dashboard__title::before {
+  content: "";
+  flex: none;
+  width: 0.55em;
+  height: 0.55em;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 0 0.18em rgba(74, 222, 128, 0.3);
+}
+
+.dashboard__subtitle {
+  position: relative;
+  margin-top: var(--space-2);
+  max-width: 60ch;
+  color: var(--color-on-brand-muted); /* ≈ 5.0:1 on #4f46e5, higher on #312e81 */
+  font-size: 1.0625rem;
+}
+
+/* --------------------------------------------------------------------------
+   4. Summary stat tiles
+   -------------------------------------------------------------------------- */
+.pulse-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: var(--space-4);
+}
+
+.pulse-summary__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-4) var(--space-5);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-top: 4px solid var(--color-brand-end);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.pulse-summary__value {
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text);
+}
+
+.pulse-summary__label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+/* --------------------------------------------------------------------------
+   5. Project grid & cards
+   -------------------------------------------------------------------------- */
+.project-grid {
+  display: grid;
+  /* min() keeps a single column from overflowing at 320px viewports. */
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: var(--space-5);
+  align-items: stretch;
+}
+
+.project-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+  padding: var(--space-5);
+  padding-left: calc(var(--space-5) + 2px);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: 6px solid var(--priority-low-accent);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  overflow-wrap: anywhere;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.project-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+
+.project-card:focus-within {
+  box-shadow: var(--shadow-lg);
+}
+
+/* Priority treatment: accent edge strength scales with priority. */
+.project-card--priority-high {
+  border-left-color: var(--priority-high-accent);
+  background:
+    linear-gradient(90deg, rgba(109, 40, 217, 0.06), rgba(109, 40, 217, 0) 40%),
+    var(--color-surface);
+}
+
+.project-card--priority-medium {
+  border-left-color: var(--priority-medium-accent);
+}
+
+.project-card--priority-low {
+  border-left-color: var(--priority-low-accent);
+}
+
+.project-card__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+}
+
+.project-card__name {
+  flex: 1 1 12rem;
+  min-width: 0;
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
+.project-card__summary {
+  color: var(--color-text);
+}
+
+/* Owner / Due / Priority definition list */
+.project-card__meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 6.5rem), 1fr));
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-surface-muted);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.project-card__meta > div {
+  min-width: 0;
+}
+
+.project-card__meta dt {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.project-card__meta dd {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.project-card__owner,
+.project-card__due {
+  overflow-wrap: anywhere;
+}
+
+/* Recent activity block */
+.project-card__activity {
+  margin-top: auto; /* pins activity to card bottom so grid rows align */
+  padding-top: var(--space-3);
+  border-top: 1px dashed var(--color-border);
+}
+
+.project-card__label {
+  margin-bottom: var(--space-1);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.project-card__activity p {
+  font-size: 0.9375rem;
+  color: var(--color-text);
+}
+
+/* --------------------------------------------------------------------------
+   6. Status badges — text label always visible; dot is decorative only.
+   Ratios: on-track ≈ 9.0:1, at-risk ≈ 8.4:1, blocked ≈ 8.6:1,
+           completed ≈ 9.1:1, unknown ≈ 8.0:1.
+   -------------------------------------------------------------------------- */
+.status-badge {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+  background: var(--status-unknown-bg);
+  color: var(--status-unknown-fg);
+}
+
+.status-badge::before {
+  content: "";
+  width: 0.5em;
+  height: 0.5em;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.status-badge--on-track {
+  background: var(--status-on-track-bg);
+  color: var(--status-on-track-fg);
+  border-color: rgba(20, 83, 45, 0.2);
+}
+
+.status-badge--at-risk {
+  background: var(--status-at-risk-bg);
+  color: var(--status-at-risk-fg);
+  border-color: rgba(120, 53, 15, 0.2);
+}
+
+.status-badge--blocked {
+  background: var(--status-blocked-bg);
+  color: var(--status-blocked-fg);
+  border-color: rgba(127, 29, 29, 0.25);
+}
+
+/* Blocked gets a square marker instead of a dot: shape cue beyond color. */
+.status-badge--blocked::before {
+  border-radius: 1px;
+}
+
+.status-badge--completed {
+  background: var(--status-completed-bg);
+  color: var(--status-completed-fg);
+  border-color: rgba(30, 58, 138, 0.2);
+}
+
+.status-badge--unknown {
+  background: var(--status-unknown-bg);
+  color: var(--status-unknown-fg);
+  border-color: rgba(55, 65, 81, 0.2);
+  border-style: dashed;
+}
+
+/* Hollow marker for unknown. */
+.status-badge--unknown::before {
+  background: transparent;
+  border: 2px solid currentColor;
+}
+
+/* --------------------------------------------------------------------------
+   7. Priority tags — ratios: high ≈ 7.1:1, medium ≈ 7.0:1, low ≈ 7.2:1
+   -------------------------------------------------------------------------- */
+.priority-tag {
+  display: inline-block;
+  padding: 0.125rem 0.55rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.priority-tag--high {
+  background: var(--priority-high-tag-bg);
+  color: var(--priority-high-tag-fg);
+  font-weight: 800;
+}
+
+.priority-tag--medium {
+  background: var(--priority-medium-tag-bg);
+  color: var(--priority-medium-tag-fg);
+  font-weight: 700;
+}
+
+.priority-tag--low {
+  background: var(--priority-low-tag-bg);
+  color: var(--priority-low-tag-fg);
+  border: 1px solid var(--color-border);
+}
+
+/* --------------------------------------------------------------------------
+   8. Progress bar — width driven by inline --progress (e.g. "72%")
+   -------------------------------------------------------------------------- */
+.progress {
+  position: relative;
+  width: 100%;
+  height: 0.625rem;
+  overflow: hidden;
+  background: var(--color-progress-track);
+  border-radius: var(--radius-pill);
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.12);
+}
+
+.progress__bar {
+  height: 100%;
+  width: var(--progress, 0%);
+  max-width: 100%;
+  background: linear-gradient(90deg, var(--color-brand-end), var(--color-progress-fill));
+  border-radius: var(--radius-pill);
+  transition: width 400ms ease-out;
+}
+
+/* Completed projects read as done: green fill. */
+.project-card:has(.status-badge--completed) .progress__bar {
+  background: #15803d;
+}
+
+/* --------------------------------------------------------------------------
+   9. State messages (loading / error / empty)
+   -------------------------------------------------------------------------- */
+.state-message {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--color-border);
+  border-left-width: 6px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  font-weight: 500;
+}
+
+.state-message--loading {
+  background: var(--state-info-bg);
+  color: var(--state-info-fg); /* ≈ 9.9:1 */
+  border-left-color: var(--state-info-border);
+}
+
+/* Spinner: decorative; text "Loading projects…" carries the meaning. */
+.state-message--loading::before {
+  content: "";
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 3px solid rgba(30, 58, 138, 0.2);
+  border-top-color: var(--state-info-fg);
+  border-radius: 50%;
+  animation: pulse-spin 0.9s linear infinite;
+}
+
+.state-message--error {
+  background: var(--state-error-bg);
+  color: var(--state-error-fg); /* ≈ 9.6:1 */
+  border-color: rgba(185, 28, 28, 0.35);
+  border-left-color: var(--state-error-border);
+  font-weight: 600;
+}
+
+.state-message--error::before {
+  content: "!";
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--state-error-border);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+
+.state-message--empty {
+  justify-content: center;
+  padding: var(--space-7) var(--space-5);
+  background: var(--state-empty-bg);
+  color: var(--state-empty-fg);
+  border: 2px dashed var(--state-empty-border);
+  text-align: center;
+}
+
+@keyframes pulse-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   10. Utilities
+   -------------------------------------------------------------------------- */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* --------------------------------------------------------------------------
+   11. Responsive
+   -------------------------------------------------------------------------- */
+@media (max-width: 720px) {
+  .dashboard {
+    padding: var(--space-4) var(--space-4) var(--space-6);
+    gap: var(--space-4);
+  }
+
+  .dashboard__header {
+    padding: var(--space-5);
+    border-radius: var(--radius-md);
+  }
+
+  .pulse-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+
+  .pulse-summary__item {
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .pulse-summary__value {
+    font-size: 1.625rem;
+  }
+
+  .project-grid {
+    gap: var(--space-4);
+  }
+}
+
+@media (max-width: 380px) {
+  .dashboard {
+    padding-left: var(--space-3);
+    padding-right: var(--space-3);
+  }
+
+  .dashboard__header {
+    padding: var(--space-4);
+  }
+
+  .project-card {
+    padding: var(--space-4);
+  }
+
+  .project-card__meta {
+    padding: var(--space-3);
+  }
+
+  .status-badge,
+  .priority-tag {
+    white-space: normal;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   12. Motion preferences
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .project-card:hover {
+    transform: none;
+  }
+
+  .state-message--loading::before {
+    animation: none;
+    border-top-color: rgba(30, 58, 138, 0.2);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   13. Dark mode — every pair re-checked for ≥ 4.5:1 text contrast
+   -------------------------------------------------------------------------- */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+
+    --color-bg: #0f172a;
+    --color-surface: #1e293b;
+    --color-surface-muted: #172033;
+    --color-border: #334155;
+    --color-text: #f1f5f9;   /* ≈ 13.4:1 on #1e293b */
+    --color-muted: #cbd5e1;  /* ≈ 10.1:1 on #1e293b */
+
+    --color-focus: #93c5fd;
+    --color-progress-track: #334155;
+    --color-progress-fill: #818cf8;
+
+    --status-on-track-fg: #dcfce7;
+    --status-on-track-bg: #14532d;   /* ≈ 9.0:1 */
+    --status-at-risk-fg: #fef3c7;
+    --status-at-risk-bg: #78350f;    /* ≈ 8.4:1 */
+    --status-blocked-fg: #fee2e2;
+    --status-blocked-bg: #7f1d1d;    /* ≈ 8.6:1 */
+    --status-completed-fg: #dbeafe;
+    --status-completed-bg: #1e3a8a;  /* ≈ 9.1:1 */
+    --status-unknown-fg: #e5e7eb;
+    --status-unknown-bg: #374151;    /* ≈ 8.0:1 */
+
+    --priority-high-accent: #a78bfa;
+    --priority-high-tag-fg: #1e1b4b;
+    --priority-high-tag-bg: #c4b5fd; /* ≈ 8.5:1 */
+    --priority-medium-accent: #7c3aed;
+    --priority-medium-tag-fg: #ede9fe;
+    --priority-medium-tag-bg: #4c1d95; /* ≈ 9.9:1 */
+    --priority-low-accent: #475569;
+    --priority-low-tag-fg: #e2e8f0;
+    --priority-low-tag-bg: #334155;  /* ≈ 8.9:1 */
+
+    --state-info-fg: #dbeafe;
+    --state-info-bg: #172554;        /* ≈ 12:1 */
+    --state-info-border: #60a5fa;
+    --state-error-fg: #fecaca;
+    --state-error-bg: #450a0a;       /* ≈ 11:1 */
+    --state-error-border: #f87171;
+    --state-empty-fg: #e2e8f0;
+    --state-empty-bg: #1e293b;       /* ≈ 11:1 */
+    --state-empty-border: #64748b;
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-md: 0 4px 10px -2px rgba(0, 0, 0, 0.5);
+    --shadow-lg: 0 14px 28px -8px rgba(0, 0, 0, 0.6);
+  }
+
+  .project-card--priority-high {
+    background:
+      linear-gradient(90deg, rgba(167, 139, 250, 0.1), rgba(167, 139, 250, 0) 40%),
+      var(--color-surface);
+  }
+
+  .status-badge--on-track,
+  .status-badge--at-risk,
+  .status-badge--blocked,
+  .status-badge--completed,
+  .status-badge--unknown {
+    border-color: rgba(255, 255, 255, 0.18);
+  }
+
+  .state-message--loading::before {
+    border-color: rgba(219, 234, 254, 0.25);
+    border-top-color: var(--state-info-fg);
+  }
+
+  .state-message--error::before {
+    color: #450a0a;
+  }
+
+  .project-card:has(.status-badge--completed) .progress__bar {
+    background: #4ade80;
+  }
+}
